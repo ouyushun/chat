@@ -1,0 +1,5 @@
+FROM scratch
+COPY . /usr/local/bin/
+ENV CONFIG_PATH=/config
+WORKDIR /
+ENTRYPOINT ["/usr/local/bin/chat-api"]
