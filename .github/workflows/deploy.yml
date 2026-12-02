@@ -4,6 +4,7 @@ name: Build & Deploy Chat
 on:
   push:
     branches:
+      - master
       - deployment
   workflow_dispatch:
 
