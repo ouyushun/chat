@@ -30,11 +30,10 @@ verifyCode:
     smtpPort:
 
 liveKit:
-  # Returned to clients: use a public endpoint, not the server's loopback address.
-  # LiveKit is not running on the target server yet; deploy it and configure
-  # signaling and media port forwarding before enabling production calls.
-  # Replace with a TLS-enabled wss:// endpoint when a domain is available.
-  url: "ws://103.236.84.137:7880"
+  # 返回给客户端的 LiveKit 信令地址，必须是绝对地址（LiveKit SDK 会在末尾拼 /rtc）。
+  # 页面走 HTTPS 时必须用 wss://，且与页面同源同端口，否则自签名证书跨端口不被信任。
+  # 换机器 / 换域名 / 换端口时，这里和 livekit.yaml 的 keys 要一起改，然后重启 chat-rpc。
+  url: "wss://103.236.80.50:11002"
   key: "APIGPW3gnFTzqHH"
   secret: "23ztfSqsfQ8hKkHzHTl3Z4bvaxro0snjk5jwbp5p6Q3"
 
